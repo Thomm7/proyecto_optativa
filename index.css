@@ -1,0 +1,89 @@
+/* ========== NEW: VISTA CLIENTE ========== */
+#page-cliente {
+  background: var(--bg-light); color: #333; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+}
+.cliente-header {
+  width: 100%; background: #ffffff; padding: 20px 40px; border-bottom: 1px solid #e5e7eb;
+  display: flex; align-items: center; gap: 14px; cursor: pointer; color: #6b7280;
+}
+.cliente-header:hover { color: var(--accent2); }
+.cliente-layout {
+  display: flex; width: 100%; max-width: 1100px; margin: 40px auto; gap: 30px;
+  align-items: flex-start; padding: 0 20px;
+}
+.cliente-main { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.cliente-side {
+  width: 340px; background: #222; border-radius: 12px; padding: 28px;
+  color: var(--text); position: sticky; top: 40px;
+}
+.reserva-title { margin-bottom: 24px; }
+.reserva-title h1 { font-size: 28px; font-weight: 700; color: #1f2937; }
+.reserva-title p { color: #6b7280; margin-top: 4px; font-size: 15px; }
+
+/* Client panels */
+.c-panel { background: #2d2d2d; border-radius: 12px; padding: 26px; color: #fff; }
+.c-panel h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+
+/* Canchas Grid */
+.cancha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cancha-card {
+  border: 1px solid var(--border); border-radius: 10px; padding: 20px;
+  cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; gap: 10px;
+}
+.cancha-card:hover { border-color: #666; }
+.cancha-card.selected { border-color: var(--accent); background: rgba(200,240,0,.05); }
+.cancha-name { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; }
+.cancha-sport { font-size: 13px; color: var(--text2); }
+.cancha-price { font-weight: 600; font-size: 14px; margin-top: 10px; }
+.cancha-price span { color: var(--text2); font-weight: 400; font-size: 12px; }
+
+/* Fechas slider */
+.dates-slider { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+.date-box {
+  min-width: 65px; border: 1px solid var(--border); border-radius: 8px; padding: 12px 10px;
+  text-align: center; cursor: pointer; transition: var(--transition);
+}
+.date-box:hover { border-color: #666; }
+.date-box.selected { background: var(--accent); color: #000; border-color: var(--accent); }
+.date-dayName { font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; }
+.date-dayNum { font-size: 20px; font-weight: 700; }
+.duracion-row { display: flex; gap: 10px; margin-top: 16px; }
+.dur-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; padding: 8px 16px; font-size: 13px; cursor: pointer;
+}
+.dur-btn.selected { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+/* Equipamiento List */
+.eq-list { display: flex; flex-direction: column; gap: 12px; }
+.eq-item {
+  display: flex; align-items: center; border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px; cursor: pointer; transition: var(--transition);
+}
+.eq-item:hover { border-color: #666; }
+.eq-item input { margin-right: 16px; accent-color: var(--accent); width: 16px; height: 16px; }
+.eq-info { flex: 1; }
+.eq-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.eq-disp { font-size: 12px; color: var(--text2); }
+.eq-price { font-weight: 600; font-size: 14px; }
+.eq-price span { font-size: 12px; color: var(--text2); font-weight: 400; }
+
+/* Summary panel */
+.resumen-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.sum-group { margin-bottom: 20px; }
+.sum-label { font-size: 10px; text-transform: uppercase; color: var(--text2); letter-spacing: 1px; margin-bottom: 8px; }
+.sum-val-main { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.sum-val-sub { font-size: 13px; color: var(--text2); }
+.sum-fecha { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+
+.desglose-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 12px; }
+.desglose-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin: 20px 0; border-top: 1px solid var(--border); padding-top: 16px; }
+.btn-reserva { width: 100%; padding: 14px; font-size: 15px; background: var(--accent); color: #000; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; transition: var(--transition); }
+.btn-reserva:hover { background: var(--accent2); transform: translateY(-2px); }
+
+@media (max-width: 900px) {
+  .cliente-layout { flex-direction: column; }
+  .cliente-side { width: 100%; position: static; }
+  .cancha-grid { grid-template-columns: 1fr; }
+}

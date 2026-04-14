@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCenter – Inicio de Sesión</title>
+  <meta name="description" content="Acceso al panel administrativo de SportCenter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+<main id="page-login" class="page active">
+  <div class="auth-left">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🏆</div>
+      <div>
+        <h1>SportCenter</h1>
+        <p>Gestión Deportiva Profesional</p>
+      </div>
+    </div>
+
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📅</div>
+        <div>
+          <h3>Gestión de Canchas</h3>
+          <p>Administra reservas y disponibilidad en tiempo real</p>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📦</div>
+        <div>
+          <h3>Control de Inventario</h3>
+          <p>Gestiona equipamiento deportivo y su disponibilidad</p>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📊</div>
+        <div>
+          <h3>Reportes y Análisis</h3>
+          <p>Visualiza métricas y KPIs de tu negocio</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="auth-preview-btn" onclick="goToApp()">👁 Vista previa Admin</button>
+    <button class="auth-preview-btn" onclick="showCliente()">👁 Vista Reserva Cliente</button>
+
+    <div class="auth-testimonial">
+      <blockquote>"SportCenter ha transformado completamente la manera en que gestionamos nuestro complejo."</blockquote>
+      <div class="auth-testimonial-author">
+        <div class="auth-avatar">TS</div>
+        <div>
+          <h4>Thomas Santiago</h4>
+          <p>Director, Club Deportivo Central</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h2>Iniciar Sesión</h2>
+      <p>Ingresa tus credenciales para acceder al panel</p>
+
+      <div class="form-group">
+        <label for="login-email">Correo Electrónico</label>
+        <input type="email" id="login-email" placeholder="tu@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="login-pass">Contraseña</label>
+        <div class="input-wrap">
+          <input type="password" id="login-pass" placeholder="••••••••" />
+          <button class="input-eye" onclick="togglePass('login-pass', this)">👁</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="remember" />
+          Recordarme
+        </label>
+        <span class="link-accent" onclick="showForgot()">¿Olvidaste tu contraseña?</span>
+      </div>
+
+      <button class="btn-primary" id="login-btn" onclick="doLogin()">Iniciar Sesión</button>
+
+      <div class="divider">O continúa con</div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="doSocialLogin('Google')">Google</button>
+        <button class="social-btn" onclick="doSocialLogin('GitHub')">GitHub</button>
+      </div>
+
+      <div class="register-link">
+        ¿No tienes una cuenta? <span class="link-accent" onclick="showToast('Registro próximamente disponible', 'ok')">Regístrate aquí</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main id="page-forgot" class="page">
+  <button class="forgot-back" onclick="showLogin()">← Volver al inicio de sesión</button>
+  <div class="forgot-card">
+    <div class="forgot-icon">🏆</div>
+    <h2>¿Olvidaste tu Contraseña?</h2>
+    <p>Ingresa tu correo electrónico y te enviaremos un<br/>enlace para restablecer tu contraseña</p>
+    <div class="form-group">
+      <label for="forgot-email">Correo Electrónico</label>
+      <input type="email" id="forgot-email" placeholder="tu@email.com" />
+    </div>
+    <button class="btn-primary" style="margin-top:8px" onclick="doForgot()">Enviar Enlace de Recuperación</button>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<!-- Lógica principal adaptada para funcionar con múltiples páginas -->
+<script src="js/app.js"></script>
+</body>
+</html>
